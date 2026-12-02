@@ -21,13 +21,13 @@ def searchExact():
         isinstance(item, dict) and isinstance(item.get('value'), dict)
         for item in items
     ):
-        return jsonify({'error': 'Items must be a list of dictionaries with value dictionaries'}), 400
+        return jsonify({'success': False, 'error': 'Items must be a list of dictionaries with value dictionaries'}), 400
 
     if not isinstance(trait, str) or not trait:
-        return jsonify({'error': 'Invalid trait parameter'}), 400
+        return jsonify({'success': False, 'error': 'Invalid trait parameter'}), 400
 
     if not isinstance(search, str):
-        return jsonify({'error': 'Search must be a string'}), 400
+        return jsonify({'success': False, 'error': 'Search must be a string'}), 400
 
     matchedItems = []
 
@@ -35,7 +35,7 @@ def searchExact():
         if trait in item['value'] and item['value'][trait].lower() == search.lower():
             matchedItems.append(item)
 
-    return jsonify({'items': matchedItems}), 200
+    return jsonify({'success': True, 'items': matchedItems}), 200
 
 
 # Search items for inclusion matches
@@ -44,7 +44,7 @@ def searchInclude():
     data = request.get_json()
 
     if not isinstance(data, dict):
-        return jsonify({'error': 'Invalid request body'}), 400
+        return jsonify({'success': False, 'error': 'Invalid request body'}), 400
 
     items = data.get('items')
     trait = data.get('trait')
@@ -55,13 +55,13 @@ def searchInclude():
         isinstance(item, dict) and isinstance(item.get('value'), dict)
         for item in items
     ):
-        return jsonify({'error': 'Items must be a list of dictionaries with value dictionaries'}), 400
+        return jsonify({'success': False, 'error': 'Items must be a list of dictionaries with value dictionaries'}), 400
 
     if not isinstance(trait, str) or not trait:
-        return jsonify({'error': 'Invalid trait parameter'}), 400
+        return jsonify({'success': False, 'error': 'Invalid trait parameter'}), 400
 
     if not isinstance(search, str):
-        return jsonify({'error': 'Search must be a string'}), 400
+        return jsonify({'success': False, 'error': 'Search must be a string'}), 400
 
     matchedItems = []
 
@@ -69,7 +69,7 @@ def searchInclude():
         if trait in item['value'] and search.lower() in str(item['value'][trait]).lower():
             matchedItems.append(item)
 
-    return jsonify({'items': matchedItems}), 200
+    return jsonify({'success': True, 'items': matchedItems}), 200
 
 
 if __name__ == '__main__':
