@@ -3,3 +3,36 @@ from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
+
+# Search items for exact matches
+@app.route('/search/exact', methods=['POST'])
+def searchExact():
+    data = request.get_json()
+
+    if not isinstance(data, dict):
+        return jsonify({'error': 'Invalid request body'}), 400
+
+    items = data.get('items')
+    trait = data.get('trait')
+    search = data.get('search')
+
+    # Validate input
+    if not isinstance(items, list) or not all(
+        isinstance(item, dict) and isinstance(item.get('value'), dict)
+        for item in items
+    ):
+        return jsonify({'error': 'Items must be a list of dictionaries with value dictionaries'}), 400
+
+    if not isinstance(trait, str) or not trait:
+        return jsonify({'error': 'Invalid trait parameter'}), 400
+
+    if not isinstance(search, str):
+        return jsonify({'error': 'Search must be a string'}), 400
+
+    matchedItems = []
+
+    for item in items:
+        if trait in item['value'] and item['value'][trait] == search:
+            matchedItems.append(item)
+
+    return jsonify({'items': matchedItems}), 200
