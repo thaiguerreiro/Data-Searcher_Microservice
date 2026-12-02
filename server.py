@@ -73,4 +73,4 @@ def searchInclude():
 
 
 if __name__ == '__main__':
-    app.run(port=5189, debug=True)
+    app.run(port=5189)
