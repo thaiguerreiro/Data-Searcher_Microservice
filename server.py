@@ -70,3 +70,7 @@ def searchInclude():
             matchedItems.append(item)
 
     return jsonify({'items': matchedItems}), 200
+
+
+if __name__ == '__main__':
+    app.run(port=5189, debug=True)
