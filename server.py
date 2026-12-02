@@ -32,7 +32,7 @@ def searchExact():
     matchedItems = []
 
     for item in items:
-        if trait in item['value'] and item['value'][trait] == search:
+        if trait in item['value'] and item['value'][trait].lower() == search.lower():
             matchedItems.append(item)
 
     return jsonify({'items': matchedItems}), 200
