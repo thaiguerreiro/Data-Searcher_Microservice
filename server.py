@@ -69,7 +69,7 @@ def searchInclude():
         if trait in item['value'] and search.lower() in str(item['value'][trait]).lower():
             matchedItems.append(item)
 
-    return jsonify({'success': True, 'items': matchedItems}), 200
+    return jsonify({'success': True, 'data': matchedItems}), 200
 
 
 if __name__ == '__main__':
